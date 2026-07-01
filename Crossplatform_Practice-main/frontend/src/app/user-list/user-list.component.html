@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>รายการผู้ใช้ (จาก C# Web API)</h2>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>ชื่อผู้ใช้</th>
+        <th>บทบาท</th>
+        <th>ชื่อ-นามสกุล</th>
+        <th>อีเมล</th>
+        <th>เบอร์โทร</th>
+        <th>จัดการ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.userId }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>{{ u.fullName }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.phone }}</td>
+        <td>
+          <button (click)="deleteUser(u.userId)">ลบ</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>เพิ่มผู้ใช้ใหม่</h3>
+  <form (ngSubmit)="addUser()" class="add-form">
+    <input type="text" placeholder="ชื่อผู้ใช้" [(ngModel)]="newUser.username" name="username" required />
+    <input type="text" placeholder="บทบาท" [(ngModel)]="newUser.role" name="role" />
+    <input type="text" placeholder="ชื่อ-นามสกุล" [(ngModel)]="newUser.fullName" name="fullName" />
+    <input type="email" placeholder="อีเมล" [(ngModel)]="newUser.email" name="email" />
+    <input type="tel" placeholder="เบอร์โทร" [(ngModel)]="newUser.phone" name="phone" />
+    <button type="submit">เพิ่มผู้ใช้</button>
+  </form>
+</div>
